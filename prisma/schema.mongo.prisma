@@ -1,0 +1,15 @@
+generator mongo {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/mongo"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URL")
+}
+
+model Product {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  name  String
+  price Float
+}
